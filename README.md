@@ -4,189 +4,49 @@
 
 ![Status](https://img.shields.io/badge/Status-In%20Development-orange)
 ![Next.js](https://img.shields.io/badge/Next.js-Frontend-black)
-![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Database-4169E1)
+
+ClosetTracker is a digital wardrobe project in early development. The goal is to help people rediscover what they own, see what they actually wear, and decide which purchases are worth making.
 
 ## The Story Behind ClosetTracker
 
 As a self-proclaimed shopping addict and fashion enthusiast, I've accumulated quite the wardrobe over the years. Yet, despite having a closet full of clothes, I still find myself thinking, "I have nothing to wear."
 
-I started wondering:
+Before buying another pair of jeans, I wanted to know how often I wore the pairs I already owned. That question inspired ClosetTracker, a passion project that combines my love for fashion with my interest in software engineering.
 
-- How often do I actually wear the clothes I buy?
-- Was that expensive purchase really worth it?
-- How many pieces are sitting untouched in my closet?
-- Do I really need another pair of jeans?
+## Planned Features
 
-These questions inspired ClosetTracker, a passion project that combines my love for fashion with my interest in technology and software engineering.
+- **Digital wardrobe** — Add photos and purchase details, then search and filter your clothes.
+- **Wear tracking** — Log when you wear each item and see which pieces you reach for most.
+- **Spending insights** — Track wardrobe spending and compare purchases by cost per wear.
+- **Closet clean-out** — Find rarely worn pieces and decide what to keep, donate, or sell.
+- **Personal accounts** — Keep your wardrobe private and accessible across devices.
 
-My goal is to build a platform that goes beyond simply organizing clothes. I want to help people understand their purchasing habits, rediscover their existing wardrobes, make more intentional shopping decisions, and get more value out of what they already own.
+### Cost per Wear
 
-What started as an idea to better understand my own shopping habits is something I hope to eventually develop into a product that others can benefit from.
+**Cost per wear = purchase price ÷ number of wears**
 
-## About the Project
+An $80 pair of jeans worn 40 times costs $2 per wear. A $250 jacket worn five times costs $50 per wear. Until the first wear, ClosetTracker will show **N/A**.
 
-ClosetTracker is a full-stack digital wardrobe management application designed to help users organize their clothing, track clothing usage, analyze purchasing habits, and make informed wardrobe decisions.
+## Current Status and Project Structure
 
-By combining wardrobe organization with data-driven insights, ClosetTracker aims to encourage mindful consumption and help users maximize the value of their existing wardrobes without sacrificing their love for fashion.
+- [`frontend/`](./frontend/) contains the working Next.js starter page with React, TypeScript, and Tailwind CSS.
+- [`backend/`](./backend/) contains only an empty `.gitkeep` placeholder. The planned backend will use Python and FastAPI with PostgreSQL, plus Supabase for authentication and photo storage.
 
-## Planned Core Features
+Wardrobe features, accounts, and database integration are still planned. The project is for local development only, with a Next.js security update planned before deployment.
 
-### Digital Wardrobe
+## Run Locally
 
-- Add, edit, and remove clothing items
-- Upload clothing photos
-- Record categories, brands, purchase prices, and purchase dates
-- Search, sort, and filter clothing items
+You'll need Node.js and npm. Next.js 16.4.3 requires Node.js 20.9.0 or later. The tested setup used Node.js 24.18.0 and npm 11.16.0.
 
-### Wear Tracking
+From the repository root, run the following commands to install dependencies and start the frontend.
 
-- Record when individual clothing items are worn
-- Track total wear counts and wear frequency
-- View historical clothing usage
-
-### Cost-per-Wear Analytics
-
-- Calculate the cost per wear of individual clothing items
-- Track overall wardrobe spending
-- Identify frequently worn and underutilized purchases
-- Provide insights into purchasing habits
-
-### Closet Clean-Out
-
-- Identify rarely worn and never-worn clothing
-- Highlight underutilized wardrobe items
-- Support informed decisions about what to keep, donate, or sell
-
-### User Accounts
-
-- Secure registration and authentication
-- Personalized digital wardrobes
-- Private and persistent user data
-
-### User Experience
-
-- Responsive interface for desktop and mobile browsers
-
-## Cost per Wear
-
-One of the central concepts behind ClosetTracker is cost per wear:
-
-**Cost per Wear = Purchase Price / Number of Wears**
-
-For clothing items that have never been worn, cost per wear will be displayed as N/A until the first wear is recorded.
-
-For example:
-
-| Clothing Item | Purchase Price | Times Worn | Cost per Wear |
-| --- | ---: | ---: | ---: |
-| Black Hoodie | $60 | 30 | $2.00 |
-| Designer Jacket | $250 | 5 | $50.00 |
-| Blue Jeans | $80 | 40 | $2.00 |
-
-An expensive item is not necessarily a poor purchase, and an inexpensive item is not necessarily a good one. How often we use what we buy can provide a more meaningful perspective on its value.
-
-## Planned Tech Stack
-
-| Layer | Technology |
-| --- | --- |
-| Frontend | Next.js, React, TypeScript |
-| Styling | Tailwind CSS |
-| Backend | Python, FastAPI |
-| API Design | REST |
-| Data Validation | Pydantic |
-| Database | PostgreSQL |
-| Database Hosting | Supabase |
-| Database ORM | SQLAlchemy |
-| Database Migrations | Alembic |
-| Authentication | Supabase Auth |
-| Image Storage | Supabase Storage |
-| Backend Testing | Pytest |
-| Frontend Testing | Vitest, React Testing Library |
-| CI/CD | GitHub Actions |
-| Deployment | Vercel, Render, Supabase |
-| Development Tools | VS Code, Git, GitHub |
-
-## Proposed System Architecture
-
-```mermaid
-flowchart TD
-    A[User] --> B[Next.js Frontend]
-    B <-->|REST API / HTTPS / JSON| C[FastAPI Backend]
-    C <--> D[PostgreSQL Database]
-    C <--> E[Supabase Storage]
-    B <--> F[Supabase Auth]
-    C -.->|Validate access tokens| F
+```bash
+cd frontend
+npm ci
+npm run dev -- --hostname 127.0.0.1
 ```
 
-The application will follow a client-server architecture, with a Next.js frontend and a dedicated FastAPI backend.
-
-The backend will be organized as a modular monolith, separating API routes, business logic, data validation, and database access.
-
-This architecture is intended to support:
-
-- Separation of concerns
-- Maintainability and testability
-- Independent frontend and backend development
-- Future feature expansion
-- Potential mobile application integration
-- Scalability as the user base grows
-
-## Development Roadmap
-
-- [x] Initialize project repository
-- [x] Select core technology stack
-- [x] Define initial product requirements
-- [x] Outline proposed system architecture
-- [ ] Set up FastAPI backend
-- [ ] Establish frontend-backend communication
-- [ ] Implement clothing inventory management
-- [ ] Integrate PostgreSQL database
-- [ ] Implement authentication and authorization
-- [ ] Develop wear tracking functionality
-- [ ] Implement cost-per-wear calculations
-- [ ] Build wardrobe analytics dashboard
-- [ ] Develop closet clean-out functionality
-- [ ] Implement clothing photo uploads
-- [ ] Add search, sorting, and filtering
-- [ ] Improve responsive UI and user experience
-- [ ] Establish automated testing and CI/CD
-- [ ] Complete production readiness checks
-- [ ] Deploy initial MVP
-
-## Future Vision
-
-Beyond the initial MVP, potential enhancements include:
-
-- Digital outfit planning
-- Outfit calendar and scheduling
-- Personalized outfit recommendations
-- AI-assisted clothing recognition
-- Weather-based outfit suggestions
-- Shopping wishlist and purchase evaluation
-- Donation and resale tracking
-- Dedicated iOS and Android applications
-
-The long-term vision is to develop ClosetTracker into a practical and accessible wardrobe management platform for real users.
-
-## Development Approach
-
-This project is being developed incrementally using an issue-driven software engineering workflow:
-
-1. Define requirements and acceptance criteria
-2. Create GitHub issues and dedicated branches
-3. Implement features in manageable increments
-4. Write and run automated tests
-5. Review changes through pull requests
-6. Merge completed work into the main branch
-
-The project emphasizes modularity, separation of concerns, maintainability, and extensibility.
-
-## Project Status
-
-ClosetTracker is currently in its initial planning and development phase.
-
-The repository and Next.js starter project have been initialized. The features, architecture, and technologies outlined above represent the planned implementation and will be updated as development progresses.
+Open [http://127.0.0.1:3000](http://127.0.0.1:3000) or the address printed by the server. Press `Ctrl+C` to stop it.
 
 ---
 
