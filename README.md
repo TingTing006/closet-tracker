@@ -32,11 +32,11 @@ An $80 pair of jeans worn 40 times costs $2 per wear. A $250 jacket worn five ti
 - [`frontend/`](./frontend/) contains the working Next.js starter page with React, TypeScript, and Tailwind CSS.
 - [`backend/`](./backend/) contains only an empty `.gitkeep` placeholder. The planned backend will use Python and FastAPI with PostgreSQL, plus Supabase for authentication and photo storage.
 
-Wardrobe features, accounts, and database integration are still planned. The project is for local development only, with a Next.js security update planned before deployment.
+Wardrobe features, accounts, and database integration are still planned. The project is currently for local development only.
 
 ## Run Locally
 
-You'll need Node.js and npm. Next.js 16.4.3 requires Node.js 20.9.0 or later. The tested setup used Node.js 24.18.0 and npm 11.16.0.
+You'll need Node.js and npm. Next.js 16.5.3 requires Node.js 20.9.0 or later. The tested setup used Node.js 24.18.0 and npm 11.16.0.
 
 From the repository root, run the following commands to install dependencies and start the frontend.
 
